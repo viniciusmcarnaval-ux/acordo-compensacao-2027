@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acordo de Compensação 2027</title>
+<style>
+  :root{
+    --azul:#1d4f9c; --azul-escuro:#143a75; --azul-claro:#e8effa;
+    --laranja:#f58220; --laranja-claro:#fff1e4;
+    --roxo:#6f3c9b; --roxo-claro:#f1eaf8;
+    --cinza:#5b6472; --cinza-claro:#f4f6fa; --branco:#fff; --verde:#1e8e5a; --vermelho:#c62f2f;
+    --sombra:0 10px 30px rgba(20,58,117,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2330;
+       background:linear-gradient(160deg,#eef3fb 0%,#f8f1fb 60%,#fff6ee 100%);min-height:100vh}
+  header{background:var(--azul);color:#fff;padding:18px 20px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
+       background:radial-gradient(circle,var(--laranja) 0%,transparent 70%);opacity:.7}
+  header h1{margin:0;font-size:18px;position:relative;z-index:1}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9;position:relative;z-index:1}
+  .barra{height:6px;background:rgba(255,255,255,.25)}
+  .barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--laranja),var(--roxo));transition:width .5s ease}
+  main{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+  .card{background:var(--branco);border-radius:18px;box-shadow:var(--sombra);padding:22px;margin-bottom:16px;
+        animation:entra .45s ease both}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  h2{margin:0 0 6px;font-size:20px;color:var(--azul-escuro)}
+  .sub{color:var(--cinza);font-size:14px;margin:0 0 16px;line-height:1.5}
+  .etapa{font-size:12px;font-weight:700;color:var(--roxo);text-transform:uppercase;letter-spacing:.06em}
+  .aviso{border-left:5px solid var(--laranja);background:var(--laranja-claro);padding:12px 14px;border-radius:10px;
+         font-size:14px;line-height:1.5;margin:12px 0}
+  .aviso strong{color:#b35300}
+  .info{border-left:5px solid var(--azul);background:var(--azul-claro);padding:12px 14px;border-radius:10px;
+        font-size:14px;line-height:1.5;margin:12px 0}
+  .alerta{border-left:5px solid var(--vermelho);background:#fdeaea;padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0;display:none}
+  label.campo{display:block;font-size:13px;font-weight:600;color:var(--azul-escuro);margin:12px 0 4px}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:12px 13px;border:2px solid #d5dce8;
+        border-radius:12px;font-size:15px;outline:none;transition:border-color .2s, box-shadow .2s;background:#fff}
+  input:focus,select:focus{border-color:var(--roxo);box-shadow:0 0 0 4px rgba(111,60,155,.15)}
+  input.erro{border-color:var(--vermelho)}
+  .ajuda{font-size:12px;color:var(--cinza);margin-top:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;
+       font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s, box-shadow .2s, opacity .2s;width:100%;margin-top:16px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .btn-primario{background:linear-gradient(135deg,var(--azul),var(--roxo));color:#fff;box-shadow:0 8px 20px rgba(29,79,156,.3)}
+  .btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 8px 20px rgba(245,130,32,.3)}
+  .btn-sec{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+  .linha{display:flex;gap:10px}
+  .linha>*{flex:1}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--cinza-claro);
+         margin:10px 0;cursor:pointer;font-size:14px;line-height:1.45;border:2px solid transparent;transition:.2s}
+  .check input{margin-top:3px;width:20px;height:20px;accent-color:var(--roxo);flex-shrink:0}
+  .check.marcado{border-color:var(--roxo);background:var(--roxo-claro)}
+  .janelas{display:grid;gap:12px;margin-top:10px}
+  .janela{border:2px solid #d5dce8;border-radius:16px;padding:16px;cursor:pointer;display:flex;align-items:center;gap:14px;
+          transition:all .25s;background:#fff;position:relative;overflow:hidden}
+  .janela:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+  .janela .relogio{width:58px;height:58px;border-radius:50%;background:var(--azul-claro);display:grid;place-items:center;
+          font-weight:800;color:var(--azul);font-size:15px;flex-shrink:0;transition:.25s}
+  .janela .txt{flex:1}
+  .janela .txt b{display:block;font-size:17px;color:#1c2330}
+  .janela .txt span{font-size:13px;color:var(--cinza)}
+  .janela .marca{width:26px;height:26px;border-radius:50%;border:2px solid #c7cfdd;display:grid;place-items:center;transition:.25s;flex-shrink:0}
+  .janela.sel{border-color:var(--laranja);background:var(--laranja-claro);transform:scale(1.01)}
+  .janela.sel .relogio{background:var(--laranja);color:#fff}
+  .janela.sel .marca{background:var(--laranja);border-color:var(--laranja);color:#fff}
+  .janela.sel .marca::after{content:"✓";font-size:14px;font-weight:800}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--roxo-claro);color:var(--roxo);margin-left:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e4e9f2;vertical-align:top}
+  th{color:var(--azul-escuro);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .tag{display:inline-block;background:var(--azul-claro);color:var(--azul);border-radius:8px;padding:3px 8px;font-weight:600;font-size:12px}
+  .contador{font-size:13px;color:var(--cinza);margin-top:8px;text-align:center}
+  .prazo{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--azul),var(--roxo));color:#fff;
+         border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:var(--sombra)}
+  .prazo .num{font-size:26px;font-weight:800;color:var(--laranja);background:#fff;border-radius:12px;padding:6px 10px;line-height:1}
+  .prazo small{display:block;opacity:.9;font-size:12px}
+  .passos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .passos span{font-size:12px;padding:6px 10px;border-radius:99px;background:#fff;color:var(--cinza);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .passos span.on{background:var(--laranja);color:#fff}
+  .passos span.ok{background:var(--roxo);color:#fff}
+  canvas#assinatura{width:100%;height:180px;border:2px dashed var(--roxo);border-radius:14px;background:#fff;touch-action:none;cursor:crosshair}
+  .codigo{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .codigo input{width:46px;height:56px;text-align:center;font-size:24px;font-weight:800;border-radius:12px;padding:0}
+  .resumo{background:var(--cinza-claro);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+  .sucesso{text-align:center;padding:10px 0}
+  .sucesso .selo{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
+        background:linear-gradient(135deg,var(--laranja),var(--roxo));color:#fff;font-size:40px;animation:pulsa 1.6s ease infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .confete{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:cai 2.6s linear forwards;pointer-events:none;z-index:9}
+  @keyframes cai{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+  .sugestoes{list-style:none;margin:6px 0 0;padding:6px;background:#fff;border:2px solid var(--roxo);border-radius:12px;
+             max-height:230px;overflow:auto;box-shadow:var(--sombra)}
+  .sugestoes li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .sugestoes li:hover{background:var(--roxo-claro)}
+  .sugestoes li.bloq{color:var(--vermelho)}
+  .sugestoes li span{font-size:11px;background:#fdeaea;color:var(--vermelho);padding:2px 8px;border-radius:99px;font-weight:700;white-space:nowrap}
+  .sugestoes li.vazio{color:var(--cinza);cursor:default}
+  .sugestoes li.vazio:hover{background:none}
+  .oculto{display:none!important}
+  .ptitulo{font-size:14px;font-weight:700;color:var(--azul-escuro);margin:6px 0 4px}
+  .linhaTempo{position:relative;height:124px;margin:6px 6px 0}
+  .trilha{position:absolute;left:0;right:0;top:44px;height:8px;border-radius:99px;background:#e4e9f2}
+  .faixa{position:absolute;top:44px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--azul),var(--roxo));transition:.4s}
+  .marco{position:absolute;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff;
+         box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;padding:0;transition:transform .2s}
+  .marco.top{top:2px}.marco.mid{top:38px}.marco.bot{top:70px}
+  .marco:hover,.marco.ativo{transform:scale(1.3)}
+  .marco.feriado{background:var(--roxo)}
+  .marco.comp{background:var(--laranja)}
+  .marco.limite{background:var(--azul)}
+  .meses{position:absolute;top:100px;left:0;right:0;display:flex;justify-content:space-between;font-size:11px;color:var(--cinza)}
+  .meses span{flex:1;text-align:center}
+  .legenda{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--cinza);margin-top:4px}
+  .bola{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .feriadoBola{background:var(--roxo)}.compBola{background:var(--laranja)}.limiteBola{background:var(--azul)}
+  .detalheDia{margin-top:10px;border-radius:14px;padding:12px 14px;background:var(--cinza-claro);border:2px solid transparent;
+              min-height:64px;font-size:14px;line-height:1.5;transition:.25s}
+  .detalheDia b{color:var(--azul-escuro)}
+  .detalheDia.feriado{border-color:var(--roxo);background:var(--roxo-claro)}
+  .detalheDia.comp{border-color:var(--laranja);background:var(--laranja-claro)}
+  .detalheDia.limite{border-color:var(--azul);background:var(--azul-claro)}
+  .rodape{text-align:center;font-size:12px;color:var(--cinza);margin-top:14px}
+  .demo{position:fixed;bottom:10px;right:10px;font-size:11px;background:var(--roxo);color:#fff;padding:5px 9px;border-radius:99px;opacity:.85}
+  .logo{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+  .logo-img{height:46px;width:auto;display:block}
+  .logo-marca{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1}
+  .logo-titulo{font-size:17px;font-weight:900;letter-spacing:-.3px;line-height:1.15;max-width:260px}
+  .logo-ano{background:var(--laranja);color:#fff;font-weight:900;font-size:15px;padding:5px 10px;border-radius:10px;letter-spacing:1px}
+  .calHead{display:flex;align-items:center;justify-content:space-between;margin:8px 0 10px}
+  .calHead button{border:0;background:var(--azul-claro);color:var(--azul);width:40px;height:40px;border-radius:12px;font-size:22px;font-weight:700;cursor:pointer}
+  .calHead button:disabled{opacity:.35;cursor:not-allowed}
+  #calMes{font-weight:800;color:var(--azul-escuro);font-size:16px}
+  .calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .wd{font-size:11px;text-align:center;color:var(--cinza);font-weight:700;padding-bottom:2px}
+  .dia{width:100%;min-width:0;aspect-ratio:1/1;display:grid;place-items:center;text-align:center;border:2px solid transparent;border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:#1c2330;
+       cursor:pointer;transition:transform .15s, box-shadow .2s;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .dia:hover{transform:scale(1.05)}
+  .dia.periodo{background:var(--azul-claro)}
+  .dia.feriado{background:var(--roxo);color:#fff}
+  .dia.comp{background:var(--laranja);color:#fff}
+  .dia.limite{border-color:var(--azul);font-weight:800}
+  .dia.prazo{border:2px dashed var(--roxo)}
+  .dia.ativo{transform:scale(1.08);box-shadow:var(--sombra);border-color:#1c2330}
+  .periodoBola{background:var(--azul-claro);border:1px solid var(--azul)}
+  .prazoBola{background:#fff;border:2px dashed var(--roxo)}
+  .detalheDia.prazo{border-color:var(--roxo);background:#fff}
+  #impressao{display:none}
+  .pag{page-break-after:always;font-size:13px;color:#222;padding:10mm}
+  .pag img{display:block;margin:6px 0 2px}
+  @media print{
+    body *{visibility:hidden}
+    #impressao, #impressao *{visibility:visible}
+    #impressao{display:block;position:absolute;left:0;top:0;width:100%}
+  }
+  .docFinal{background:#fff;border:1px solid #d6dbe6;border-radius:12px;padding:14px;max-height:420px;overflow:auto;margin:12px 0;text-align:left;color:#222}
+  .docFinal .pag{padding:0;font-size:12px}
+  .docFinal h2{font-size:14px;color:#143a75;margin:6px 0}
+  .docFinal h3{font-size:12px;margin:10px 0 4px}
+  .docFinal p{margin:4px 0}
+  .docFinal img{width:200px;height:auto;border-bottom:1px solid #999}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img class="logo-img" alt="Logo CIEE Rio" src="data:image/png;base64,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"><span class="logo-titulo">Acordo de Compensação de Horas 2027</span></div>
+  <p>CIEE Rio · Supervisão de Gente</p>
+  <div class="barra"><div id="progresso"></div></div>
+</header>
+
+<main>
+  <div class="passos" id="passos"></div>
+
+  <div class="prazo" id="prazoBox">
+    <div class="num">10/01</div>
+    <div>
+      <strong>Prazo final para assinar</strong>
+      <small>Último dia para assinar: 10/01/2027 · faltam <span id="diasPrazo">--</span> dias</small>
+    </div>
+  </div>
+
+  <!-- 1. Boas-vindas -->
+  <section class="card" id="p1">
+    <div class="etapa">Etapa 1 de 6 · Antes de começar</div>
+    <h2>Bem-vindo(a) ao acordo de compensação de 2027</h2>
+    <p class="sub">Antes de escolher o seu horário, reserve alguns minutos para entender o que você está assinando. Aqui estão o período, os feriados e os dias compensados. Toque em qualquer marcação para ver os detalhes.</p>
+
+    <div class="ptitulo">Calendário do acordo</div>
+    <div class="calHead">
+      <button id="calPrev" onclick="mudaMes(-1)" aria-label="Mês anterior">&#8249;</button>
+      <div id="calMes"></div>
+      <button id="calNext" onclick="mudaMes(1)" aria-label="Próximo mês">&#8250;</button>
+    </div>
+    <div class="calGrid" id="calGrid"></div>
+    <div class="legenda">
+      <span><i class="bola periodoBola"></i>Período</span>
+      <span><i class="bola feriadoBola"></i>Feriado</span>
+      <span><i class="bola compBola"></i>Dia compensado</span>
+      <span><i class="bola prazoBola"></i>Prazo</span>
+    </div>
+    <div class="detalheDia" id="detalheDia"></div>
+    <div class="aviso">
+      <strong>Escolha definitiva.</strong> Após confirmar, o horário não poderá ser alterado durante o período de compensação (18/01/2027 a 03/09/2027).
+    </div>
+    <div class="aviso">
+      <strong>Cumpra o horário à risca.</strong> Qualquer horário trabalhado fora do acordo será considerado hora extra, se for a mais, ou atraso, se for a menos.
+    </div>
+    <div class="info">
+      <strong>Combine com sua supervisão antes.</strong> Sua supervisão imediata precisa estar de acordo com o horário que você escolher. Sem esse alinhamento, não avance.
+    </div>
+    <label class="check" id="c1" onclick="marca(this)">
+      <input type="checkbox" id="ciencia1"> Li as informações acima e entendo que a escolha é definitiva.
+    </label>
+    <button class="btn btn-primario" id="b1" disabled onclick="ir(2)">Continuar</button>
+  </section>
+
+  <!-- 2. Identificação -->
+  <section class="card oculto" id="p2">
+    <div class="etapa">Etapa 2 de 6 · Seus dados</div>
+    <h2>Quem está aderindo?</h2>
+    <p class="sub">Preencha com as informações do seu cadastro. Nome sem abreviação.</p>
+    <label class="campo">Nome completo</label>
+    <input type="text" id="nome" placeholder="Ex.: Maria da Silva Souza" oninput="validaId()">
+    <label class="campo">E-mail corporativo</label>
+    <input type="email" id="email" placeholder="seunome@cieerj.org.br" autocomplete="off" oninput="validaId()">
+    <div id="alertaEmail" style="display:none;color:#b00020;font-size:14px;margin-top:6px">
+      Use seu e-mail corporativo terminado em <strong>@cieerj.org.br</strong>. O código de confirmação será enviado para ele.
+    </div>
+    <div class="linha">
+      <div>
+        <label class="campo">Matrícula</label>
+        <input type="text" id="matricula" inputmode="numeric" oninput="validaId()">
+      </div>
+      <div>
+        <label class="campo">CPF</label>
+        <input type="text" id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" oninput="mascaraCpf(this);validaId()">
+      </div>
+    </div>
+    <label class="campo">Cargo</label>
+    <input type="text" id="cargo" autocomplete="off" placeholder="Digite seu cargo..." oninput="filtraCargo()"
+           onfocus="filtraCargo()" onblur="setTimeout(()=>document.getElementById('sugestoes').classList.add('oculto'),150)">
+    <ul class="sugestoes oculto" id="sugestoes"></ul>
+    <div class="ajuda">Comece a digitar e escolha na lista.</div>
+    <div class="alerta" id="alertaCargo">
+      <strong>Você não é elegível ao acordo de compensação.</strong><br>
+      Entre em contato com sua supervisão para mais esclarecimentos. Não é possível continuar com este cargo.
+    </div>
+    <label class="campo">Posto de trabalho (local de atuação)</label>
+    <input type="text" id="local" autocomplete="off" placeholder="Toque para ver as opções..." oninput="filtraLocal()"
+           onfocus="filtraLocal(true)" onblur="setTimeout(()=>document.getElementById('sugLocal').classList.add('oculto'),150)">
+    <ul class="sugestoes oculto" id="sugLocal"></ul>
+    <div class="ajuda">Local onde você exerce suas atividades. Toque no campo e escolha na lista.</div>
+    <div class="alerta" id="alertaCpf">CPF inválido. Confira os números.</div>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="ir(1)">Voltar</button>
+      <button class="btn btn-primario" id="b2" disabled onclick="ir(3)">Continuar</button>
+    </div>
+  </section>
+
+  <!-- 3. Supervisão -->
+  <section class="card oculto" id="p3">
+    <div class="etapa">Etapa 3 de 6 · Alinhamento com a supervisão</div>
+    <h2>Sua supervisão está de acordo?</h2>
+    <p class="sub">Antes de escolher o horário, combine com sua supervisão imediata. A supervisão precisa estar ciente do horário que você vai escolher.</p>
+    <label class="campo">Nome da sua supervisora ou supervisor imediato</label>
+    <input type="text" id="supervisor" autocomplete="off" placeholder="Toque para ver as opções..." oninput="filtraSup()"
+           onfocus="filtraSup(true)" onblur="setTimeout(()=>document.getElementById('sugSup').classList.add('oculto'),150)">
+    <ul class="sugestoes oculto" id="sugSup"></ul>
+    <div class="ajuda">Digite ou toque no campo e escolha o nome da sua supervisão na lista.</div>
+    <label class="check" id="c3" onclick="marca(this)">
+      <input type="checkbox" id="sup1"> Combinei com minha supervisão o horário que vou escolher, e ela está ciente.
+    </label>
+    <label class="check" id="c4" onclick="marca(this)">
+      <input type="checkbox" id="sup2"> Entendo que, após a escolha, não é possível alterar o horário.
+    </label>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="ir(2)">Voltar</button>
+      <button class="btn btn-primario" id="b3" disabled onclick="ir(4)">Escolher horário</button>
+    </div>
+  </section>
+
+  <!-- 4. Escolha do horário -->
+  <section class="card oculto" id="p4">
+    <div class="etapa">Etapa 4 de 6 · Seu horário</div>
+    <h2>Escolha seu horário</h2>
+    <p class="sub">Cada opção acrescenta 30 minutos à sua jornada. Toque para selecionar. Você poderá revisar antes de confirmar.</p>
+    <div class="janelas">
+      <div class="janela" id="j1" onclick="escolhe(1)">
+        <div class="relogio">08h00</div>
+        <div class="txt"><b>08h00 às 17h30</b><span>Entrada 8h · saída 17h30 · almoço 12h–13h</span></div>
+        <div class="marca"></div>
+      </div>
+      <div class="janela" id="j2" onclick="escolhe(2)">
+        <div class="relogio">08h30</div>
+        <div class="txt"><b>08h30 às 18h00</b><span>Entrada 8h30 · saída 18h · almoço 12h–13h</span></div>
+        <div class="marca"></div>
+      </div>
+      <div class="janela" id="j3" onclick="escolhe(3)">
+        <div class="relogio">09h00</div>
+        <div class="txt"><b>09h00 às 18h30</b><span>Entrada 9h · saída 18h30 · almoço 12h–13h</span></div>
+        <div class="marca"></div>
+      </div>
+    </div>
+    <div class="aviso" id="avisoEscolha" style="display:none">
+      <strong>Você escolheu <span id="escolhido"></span>.</strong> Confira: não será possível trocar depois. Mantenha este horário durante todo o período.
+    </div>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="ir(3)">Voltar</button>
+      <button class="btn btn-primario" id="b4" disabled onclick="ir(5)">Revisar minha escolha</button>
+    </div>
+  </section>
+
+  <!-- 5. Revisão e dias -->
+  <section class="card oculto" id="p5">
+    <div class="etapa">Etapa 5 de 6 · Revisão</div>
+    <h2>Confira antes de assinar</h2>
+    <p class="sub">Veja seus dados, seu horário e os dias que serão compensados.</p>
+    <div class="resumo" id="resumo"></div>
+    <table>
+      <tr><th>Feriado</th><th>Dia a compensar</th></tr>
+      <tr><td>Carnaval (09/02)</td><td>08/02 e 10/02</td></tr>
+      <tr><td>Independência (07/09)</td><td>06/09</td></tr>
+      <tr><td>N. Sra. Aparecida (12/10)</td><td>11/10</td></tr>
+      <tr><td>Finados (02/11)</td><td>01/11</td></tr>
+      <tr><td>Recesso de fim de ano</td><td>23, 27, 28, 29 e 30/12</td></tr>
+    </table>
+    <div class="aviso">
+      <strong>Última confirmação.</strong> Ao confirmar, sua escolha fica registrada e não poderá ser alterada.
+    </div>
+    <label class="check" id="c5" onclick="marca(this)">
+      <input type="checkbox" id="fin1"> Confirmo que o horário <span id="horarioConf"></span> é definitivo e vou cumpri-lo.
+    </label>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="ir(4)">Voltar</button>
+      <button class="btn btn-laranja" id="b5" disabled onclick="ir(6)">Confirmar escolha</button>
+    </div>
+  </section>
+
+  <!-- 6. Termo, código e assinatura -->
+  <section class="card oculto" id="p6">
+    <div class="etapa">Etapa 6 de 6 · Assinatura</div>
+    <h2>Termo e assinatura</h2>
+    <p class="sub">Leia o termo, assine no quadro e gere o seu documento. Ao final, você envia o termo para o seu próprio e-mail.</p>
+    <div class="info" style="max-height:140px;overflow:auto;font-size:13px">
+      Os abaixo-assinados, empregados do CIEE-RJ, declaram que leram e concordam com o Acordo de Compensação de Horas de Trabalho para 2027, nos termos do art. 59 da CLT e da cláusula vigésima quinta da CCT 2026/2027. Período: 18/01/2027 a 03/09/2027. Prazo para assinatura: 10/01/2027. O horário escolhido é definitivo e deverá ser cumprido rigorosamente.
+    </div>
+    <label class="check" id="c6" onclick="marca(this)">
+      <input type="checkbox" id="aceite"> Li o termo, concordo e autorizo a compensação de horas conforme o horário escolhido.
+    </label>
+    <label class="campo">Sua assinatura</label>
+    <canvas id="assinatura"></canvas>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="limpaAssinatura()">Limpar assinatura</button>
+    </div>
+    <div class="linha" style="margin-top:6px">
+      <button class="btn btn-sec" onclick="ir(5)">Voltar</button>
+      <button class="btn btn-primario" id="b6" disabled onclick="finaliza()">Assinar e gerar o termo</button>
+    </div>
+  </section>
+
+  <!-- 7. Sucesso -->
+  <section class="card oculto" id="p7">
+    <div class="sucesso">
+      <div class="selo">✓</div>
+      <h2>Termo assinado!</h2>
+      <p class="sub">Agora baixe o termo assinado e envie por e-mail para a Gestão de Pessoas. O arquivo se chama:</p>
+      <div class="info"><strong id="titulo"></strong></div>
+      <div id="docFinal" class="docFinal"></div>
+      <div class="linha" style="margin-top:6px"><button class="btn btn-primario" onclick="baixaTermo()">Salvar PDF</button></div>
+      <div class="resumo" id="resumoFinal" style="text-align:left;margin-top:12px"></div>
+      <div class="info" style="text-align:left;font-size:14px;margin-top:12px">
+        <strong>Como concluir</strong><br>
+        1. Toque em <b>Salvar PDF</b>, logo abaixo do documento, e salve o arquivo.<br>
+        2. Toque em <b>Abrir e-mail no navegador</b>. O Outlook abre com a mensagem pronta.<br>
+        3. <b>Anexe o PDF baixado</b> à mensagem (ícone de clipe).<br>
+        4. Confira o destinatário e a cópia, e envie.
+      </div>
+      <div class="linha" style="margin-top:14px;flex-direction:column">
+        <button class="btn btn-primario" onclick="abreEmail()">Abrir e-mail no navegador</button>
+        <button class="btn btn-sec" onclick="imprimeTermo()">Imprimir / salvar como PDF</button>
+      </div>
+      <div class="ajuda" id="dicaEnvio" style="margin-top:10px"></div>
+      <p class="sub" style="margin-top:14px">Lembre-se: cumpra o horário escolhido durante todo o período. Qualquer mudança precisa ser tratada com a Gestão de Pessoas.</p>
+    </div>
+  </section>
+
+  <div id="impressao"></div>
+  <div class="rodape">Em caso de dúvidas, entre em contato com Vinícius Marques Carnaval, Analista de Pessoal.</div>
+</main>
+
+
+<script>
+  const NOMES=["Dados","Termo","Dados","Supervisão","Horário","Revisão","Assinatura"];
+  let atual=1, escolha=null, cargoExcluido=false;
+  const excluidos=["Operador de Atendimento","Assistente de Relacionamento","Assistente Social","Porteiro"];
+  // Cargos elegíveis conhecidos até aqui. TODO: substituir pela lista completa do Protheus.
+  const CARGOS=["Analista de Pessoal","Analista Administrativo","Analista de Articulação e Mobilização Social"];
+  // Cargos que NÃO participam do acordo (inclui estagiários).
+  const INELEG=["Estagiário","Operador de Atendimento","Assistente de Relacionamento","Assistente Social","Porteiro"];
+  function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+  function ehInelegivel(t){const n=norm(t); return n.length>0 && INELEG.some(c=>n.includes(norm(c)));}
+  function filtraCargo(){
+    const campo=document.getElementById('cargo');
+    const v=norm(campo.value);
+    const ul=document.getElementById('sugestoes');
+    if(!v){ ul.classList.add('oculto'); validaId(); return; }
+    const todos=[...CARGOS.map(t=>({t,ok:true})),...INELEG.map(t=>({t,ok:false}))];
+    const achados=todos.filter(x=>norm(x.t).includes(v));
+    ul.innerHTML = achados.length
+      ? achados.map(x=>`<li class="${x.ok?'':'bloq'}" onmousedown="escolheCargo('${x.t.replace(/'/g,"\\'")}')">${x.t}${x.ok?'':'<span>não elegível</span>'}</li>`).join('')
+      : '<li class="vazio">Nenhum cargo encontrado. Confira a digitação.</li>';
+    ul.classList.remove('oculto');
+    validaId();
+  }
+  // Postos de trabalho (local de atuação). Lista extraída da planilha de ativos (coluna "Tp Serv Aut"), já unificada.
+  // Ordenado por cidade: unidade e polo da mesma cidade ficam juntos (unidade primeiro).
+  const LOCAIS=[
+    "Sede executiva","Sede histórica",
+    "Polo Angra dos Reis",
+    "Unidade Barra da Tijuca",
+    "Unidade Barra Mansa","Polo Barra Mansa",
+    "Polo Cabo Frio",
+    "Polo Campo Grande",
+    "Unidade Campos dos Goytacazes","Polo Campos dos Goytacazes",
+    "Unidade Duque de Caxias","Polo Duque de Caxias",
+    "Polo Engenho Novo",
+    "Polo Itaguaí",
+    "Polo Itaperuna",
+    "Polo Itatiaia",
+    "Unidade Macaé","Polo Macaé",
+    "Unidade Niterói","Polo Niterói",
+    "Unidade Nova Friburgo","Polo Nova Friburgo",
+    "Unidade Nova Iguaçu","Polo Nova Iguaçu",
+    "Unidade Petrópolis","Polo Petrópolis",
+    "Polo Recreio",
+    "Unidade Resende","Polo Resende",
+    "Polo Rio Comprido",
+    "Polo Saquarema","Rio Bonito / Polo Saquarema",
+    "Polo São Gonçalo",
+    "Polo São João de Meriti",
+    "Polo Taquara",
+    "Teófilo Otoni",
+    "Polo Teresópolis",
+    "Unidade Três Rios",
+    "Polo Vassouras",
+    "Unidade Volta Redonda","Polo Volta Redonda",
+    "Posto BNDES","Posto Defensoria"
+  ];
+  function filtraLocal(mostraTodos){
+    const campo=document.getElementById('local');
+    const v=norm(campo.value);
+    const ul=document.getElementById('sugLocal');
+    if(!v && !mostraTodos){ ul.classList.add('oculto'); validaId(); return; }
+    const achados=LOCAIS.filter(t=>!v || norm(t).includes(v));
+    ul.innerHTML = achados.length
+      ? achados.map(t=>`<li onmousedown="escolheLocal('${t.replace(/'/g,"\\'")}')">${t}</li>`).join('')
+      : '<li class="vazio">Nenhum local encontrado. Escolha uma das opções da lista.</li>';
+    ul.classList.remove('oculto');
+    validaId();
+  }
+  function escolheLocal(t){
+    document.getElementById('local').value=t;
+    document.getElementById('sugLocal').classList.add('oculto');
+    validaId();
+  }
+  function escolheCargo(t){
+    document.getElementById('cargo').value=t;
+    document.getElementById('sugestoes').classList.add('oculto');
+    validaId();
+  }
+
+  function marca(el){
+    const cb=el.querySelector('input');
+    setTimeout(()=>{ el.classList.toggle('marcado',cb.checked); atualizaBotoes(); },0);
+  }
+  function atualizaBotoes(){
+    document.getElementById('b1').disabled=!document.getElementById('ciencia1').checked;
+    document.getElementById('b3').disabled=!(document.getElementById('sup1').checked && document.getElementById('sup2').checked && supOkValor());
+    document.getElementById('b5').disabled=!document.getElementById('fin1').checked;
+    document.getElementById('b6').disabled=!(document.getElementById('aceite').checked && assinaturaFeita);
+    document.getElementById('b4').disabled=!escolha;
+  }
+  // Página 1: calendário interativo do acordo de 2027.
+  const DIAS={
+    '2027-01-10':{cls:'prazo', t:'Último dia para assinar', x:'Prazo final para assinar o termo.'},
+    '2027-01-18':{cls:'limite', t:'Início do período', x:'A compensação começa neste dia.'},
+    '2027-02-08':{cls:'comp', t:'Dia compensado (pré-Carnaval)', x:'Relacionado ao Carnaval de terça-feira, 09/02.'},
+    '2027-02-09':{cls:'feriado', t:'Carnaval (terça-feira)', x:'Feriado. Os dias compensados relacionados a ele são segunda, 08/02, e quarta, 10/02.'},
+    '2027-02-10':{cls:'comp', t:'Dia compensado (pós-Carnaval)', x:'Relacionado ao Carnaval de terça-feira, 09/02.'},
+    '2027-09-03':{cls:'limite', t:'Fim do período', x:'A compensação termina neste dia.'},
+    '2027-09-06':{cls:'comp', t:'Dia compensado', x:'Relacionado ao feriado de 07/09.'},
+    '2027-09-07':{cls:'feriado', t:'Independência (terça-feira)', x:'Feriado. O dia compensado relacionado a ele é segunda, 06/09.'},
+    '2027-10-11':{cls:'comp', t:'Dia compensado', x:'Relacionado ao feriado de 12/10.'},
+    '2027-10-12':{cls:'feriado', t:'Nossa Senhora Aparecida (terça-feira)', x:'Feriado. O dia compensado relacionado a ele é segunda, 11/10.'},
+    '2027-11-01':{cls:'comp', t:'Dia compensado', x:'Relacionado ao feriado de 02/11.'},
+    '2027-11-02':{cls:'feriado', t:'Finados (terça-feira)', x:'Feriado. O dia compensado relacionado a ele é segunda, 01/11.'},
+    '2027-12-23':{cls:'comp', t:'Recesso de fim de ano', x:'Dia compensado.'},
+    '2027-12-27':{cls:'comp', t:'Recesso de fim de ano', x:'Dia compensado.'},
+    '2027-12-28':{cls:'comp', t:'Recesso de fim de ano', x:'Dia compensado.'},
+    '2027-12-29':{cls:'comp', t:'Recesso de fim de ano', x:'Dia compensado.'},
+    '2027-12-30':{cls:'comp', t:'Recesso de fim de ano', x:'Dia compensado.'}
+  };
+  const PERIODO_INI='2027-01-18', PERIODO_FIM='2027-09-03';
+  const NOMES_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  let calMes=0;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function isoDe(m,d){ return '2027-'+pad(m+1)+'-'+pad(d); }
+  function fmtBR(iso){ const [y,m,d]=iso.split('-'); return d+'/'+m+'/'+y; }
+  function noPeriodo(iso){ return iso>=PERIODO_INI && iso<=PERIODO_FIM; }
+  function mostraDia(iso){
+    const info=DIAS[iso];
+    document.querySelectorAll('.dia[data-iso]').forEach(b=>b.classList.toggle('ativo', b.dataset.iso===iso));
+    const box=document.getElementById('detalheDia');
+    if(info){
+      box.className='detalheDia '+info.cls;
+      box.innerHTML='<b>'+fmtBR(iso)+' · '+info.t+'</b><br>'+info.x;
+    } else {
+      box.className='detalheDia';
+      box.innerHTML='<b>'+fmtBR(iso)+'</b><br>'+(noPeriodo(iso)
+        ? 'Dia dentro do período de compensação, sem feriado nem dia compensado.'
+        : 'Fora do período de compensação.');
+    }
+  }
+  function renderCal(){
+    document.getElementById('calMes').textContent=NOMES_MES[calMes]+' de 2027';
+    const primeiro=new Date(Date.UTC(2027,calMes,1)).getUTCDay();
+    const total=new Date(Date.UTC(2027,calMes+1,0)).getUTCDate();
+    let h=['D','S','T','Q','Q','S','S'].map(x=>'<div class="wd">'+x+'</div>').join('');
+    for(let i=0;i<primeiro;i++) h+='<div></div>';
+    for(let d=1; d<=total; d++){
+      const iso=isoDe(calMes,d);
+      const info=DIAS[iso];
+      const cls=['dia'];
+      if(noPeriodo(iso)) cls.push('periodo');
+      if(info) cls.push(info.cls);
+      h+='<button class="'+cls.join(' ')+'" data-iso="'+iso+'" onclick="mostraDia(\''+iso+'\')">'+d+'</button>';
+    }
+    document.getElementById('calGrid').innerHTML=h;
+    document.getElementById('calPrev').disabled=(calMes===0);
+    document.getElementById('calNext').disabled=(calMes===11);
+  }
+  function mudaMes(delta){
+    calMes=Math.min(11,Math.max(0,calMes+delta));
+    renderCal();
+  }
+  function montaCalendario(){
+    renderCal();
+    const dias=Math.max(0,Math.ceil((Date.UTC(2027,0,10)-Date.now())/86400000));
+    document.getElementById('diasPrazo').textContent=dias;
+    mostraDia('2027-01-18');
+  }
+  window.addEventListener('load',montaCalendario);
+
+  function ir(n){
+    if(n===2 && atual>0){}
+    if(n===5){ montaResumo(); }
+    if(n===6){ setTimeout(ajustaCanvas,50); }
+    document.getElementById('p'+atual).classList.add('oculto');
+    atual=n;
+    document.getElementById('p'+n).classList.remove('oculto');
+    document.getElementById('p'+n).scrollIntoView({behavior:'smooth',block:'start'});
+    atualizaProgresso();
+  }
+  function atualizaProgresso(){
+    const total=6;
+    const pct=Math.min(100,((atual-1)/total)*100+ (atual===7?100:0));
+    document.getElementById('progresso').style.width=(atual>=7?100:pct+8)+'%';
+    const passos=[{t:'Leitura',i:1},{t:'Dados',i:2},{t:'Supervisão',i:3},{t:'Horário',i:4},{t:'Revisão',i:5},{t:'Assinatura',i:6}];
+    document.getElementById('passos').innerHTML=passos.map(p=>{
+      const cls = atual>p.i ? 'ok' : (atual===p.i ? 'on' : '');
+      return `<span class="${cls}">${p.t}</span>`;
+    }).join('');
+  }
+
+  // Etapa 2: validação
+  function validaId(){
+    const nome=document.getElementById('nome').value.trim();
+    const mat=document.getElementById('matricula').value.trim();
+    const cpf=document.getElementById('cpf').value;
+    const cargo=document.getElementById('cargo');
+    const cargoTxt=cargo.value.trim();
+    const cargoOk=CARGOS.some(c=>norm(c)===norm(cargoTxt));
+    const local=document.getElementById('local').value.trim();
+    const localOk=LOCAIS.some(t=>norm(t)===norm(local));
+    cargoExcluido = ehInelegivel(cargoTxt);
+    document.getElementById('alertaCargo').style.display = cargoExcluido?'block':'none';
+    const cpfOk=cpfValido(cpf);
+    document.getElementById('cpf').classList.toggle('erro', cpf.length===14 && !cpfOk);
+    document.getElementById('alertaCpf').style.display = (cpf.length===14 && !cpfOk)?'block':'none';
+    const nomeOk = nome.split(' ').filter(p=>p.length>1).length>=2 && !/\b\w\.\s?/.test(nome);
+    const email=document.getElementById('email').value.trim().toLowerCase();
+    const emailOk = /^[^\s@]+@cieerj\.org\.br$/.test(email);
+    document.getElementById('alertaEmail').style.display = (email.length>0 && !emailOk)?'block':'none';
+    document.getElementById('b2').disabled = !(nomeOk && emailOk && mat.length>=3 && cpfOk && cargoOk && !cargoExcluido && localOk);
+  }
+  function mascaraCpf(el){
+    let v=el.value.replace(/\D/g,'').slice(0,11);
+    v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    el.value=v;
+  }
+  function cpfValido(c){
+    const n=c.replace(/\D/g,'');
+    if(n.length!==11 || /^(\d)\1{10}$/.test(n)) return false;
+    for(let t=9;t<11;t++){
+      let s=0; for(let i=0;i<t;i++) s+= +n[i]*((t+1)-i);
+      const d=((s*10)%11)%10; if(d!==+n[t]) return false;
+    }
+    return true;
+  }
+  // Supervisores: quem tem departamento com número acima de 1 na planilha de ativos (coluna "Desc. Depto").
+  const SUPERVISORES=[
+    "Adriana de Oliveira Ramos", "Alex Figueiredo Campos", "Ana Paula Ribeiro Kalec",
+    "Andrea de Souza Abud", "Antonio Fernandes Freitas", "Aryana Eyer Rangel de Carvalho",
+    "Beatriz de Sousa Catao", "Bruna Cathiana da Silva Nogueira", "Claudia Carvalho de Miranda Alves",
+    "Daniela Coura Borges", "Ellen Sideria da Silva Moura de Lima", "Eric de Almeida Garcia",
+    "Fabiana Cristian Pinto Cetto", "Gabriel de Souza Santos", "Jessica Lopes do Nascimento",
+    "Josiane Maria de Lira", "Juliana Rodrigues Ribeiro Ramos", "Juliane Barbosa Rodrigues Xavier",
+    "Katherine Leira Monteiro Soares", "Leandro Gerpe Pose", "Lucas Pessanha Viana",
+    "Luciane Teixeira da Cruz", "Luiz Gustavo Coppola", "Marcela Veras de Souza",
+    "Marcele Velasco Negromonte Vieira", "Marilia Souza de Oliveira", "Mario Machado Rodrigues Cabral",
+    "Marisol de Queiroz Silva", "Monica Pacheco Gomes", "Monise Nogueira Victoria Alves",
+    "Nathalia Schocair Costa", "Raquel Pereira Benedito", "Rodrigo Amaral Marques Leao da Silva",
+    "Roosevelt Monteiro de Souza", "Tamires Mendes Bessa", "Thais Albernoz",
+    "Vinicius Machado Carvalho", "Viviane de Souza Silva", "Yanne Duarte Bruno"
+  ];
+  function supOkValor(){
+    const v=document.getElementById('supervisor').value.trim();
+    return SUPERVISORES.some(s=>norm(s)===norm(v));
+  }
+  function filtraSup(mostraTodos){
+    const campo=document.getElementById('supervisor');
+    const v=norm(campo.value);
+    const ul=document.getElementById('sugSup');
+    const achados=SUPERVISORES.filter(t=>!v || norm(t).includes(v));
+    ul.innerHTML = achados.length
+      ? achados.map(t=>`<li onmousedown="escolheSup('${t.replace(/'/g,"\\'")}')">${t}</li>`).join('')
+      : '<li class="vazio">Nenhum nome encontrado. Confira com sua supervisão.</li>';
+    ul.classList.remove('oculto');
+    atualizaBotoes();
+  }
+  function escolheSup(t){
+    document.getElementById('supervisor').value=t;
+    document.getElementById('sugSup').classList.add('oculto');
+    atualizaBotoes();
+  }
+  function validaSup(){ atualizaBotoes(); }
+
+  // Etapa 4: escolha
+  function escolhe(i){
+    escolha=i;
+    const nomes={1:'08h00 às 17h30',2:'08h30 às 18h00',3:'09h00 às 18h30'};
+    [1,2,3].forEach(k=>document.getElementById('j'+k).classList.toggle('sel',k===i));
+    document.getElementById('escolhido').textContent=nomes[i];
+    document.getElementById('avisoEscolha').style.display='block';
+    document.getElementById('horarioConf').textContent=nomes[i];
+    atualizaBotoes();
+  }
+
+  // Etapa 5: resumo
+  function montaResumo(){
+    const nomes={1:'08h00 às 17h30',2:'08h30 às 18h00',3:'09h00 às 18h30'};
+    const linhas=[
+      ['Nome', document.getElementById('nome').value],
+      ['E-mail corporativo', document.getElementById('email').value.trim().toLowerCase()],
+      ['Matrícula', document.getElementById('matricula').value],
+      ['CPF', document.getElementById('cpf').value],
+      ['Cargo', document.getElementById('cargo').value],
+      ['Posto de trabalho', document.getElementById('local').value],
+      ['Supervisão', document.getElementById('supervisor').value],
+      ['Horário escolhido', nomes[escolha]]
+    ];
+    document.getElementById('resumo').innerHTML=linhas.map(([a,b])=>`<div><b>${a}:</b> ${b}</div>`).join('');
+    document.getElementById('horarioConf').textContent=nomes[escolha];
+  }
+
+  // Etapa 6: assinatura
+  const cv=document.getElementById('assinatura');
+  const ctx=cv.getContext('2d');
+  let desenhando=false, assinaturaFeita=false;
+  function ajustaCanvas(){
+    const r=cv.getBoundingClientRect();
+    cv.width=r.width*2; cv.height=r.height*2; ctx.scale(2,2);
+    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#143a75';
+  }
+  function pos(e){
+    const r=cv.getBoundingClientRect();
+    const p=e.touches?e.touches[0]:e;
+    return {x:p.clientX-r.left, y:p.clientY-r.top};
+  }
+  cv.addEventListener('pointerdown',e=>{desenhando=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y);});
+  cv.addEventListener('pointermove',e=>{ if(!desenhando) return; const p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); assinaturaFeita=true; atualizaBotoes();});
+  ['pointerup','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>desenhando=false));
+  function limpaAssinatura(){ ctx.clearRect(0,0,cv.width,cv.height); assinaturaFeita=false; atualizaBotoes(); }
+  // Horários e destinatário de cópia (preencher com o e-mail da Gestão de Pessoas, se quiser receber cópia)
+  const HORARIOS={1:'08h00-17h30',2:'08h30-18h00',3:'09h00-18h30'};
+  const DESTINO_EMAIL='viniciusma@cieerj.org.br,gestaopessoas@cieerj.org.br';
+  let termoPdf=null, termoNome='', termoEmail='', termoTitulo='', termoCorpo='', imprimeHtml='';
+
+  async function sha256Hex(texto){
+    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  async function geraTermo(){
+    const {jsPDF}=window.jspdf;
+    const dados={
+      nome: document.getElementById('nome').value.trim(),
+      email: document.getElementById('email').value.trim().toLowerCase(),
+      matricula: document.getElementById('matricula').value.trim(),
+      cpf: document.getElementById('cpf').value,
+      cargo: document.getElementById('cargo').value.trim(),
+      posto: document.getElementById('local').value.trim(),
+      supervisao: document.getElementById('supervisor').value.trim(),
+      horario: HORARIOS[escolha]
+    };
+    const assinaturaPng=cv.toDataURL('image/png');
+    const dataHora=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+    const id=(crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+    const hash=await sha256Hex(JSON.stringify({dados, dataHora, id, assinaturaPng}));
+
+    const doc=new jsPDF({unit:'mm', format:'a4'});
+    const W=210, M=18, larg=W-2*M;
+    let y=22;
+    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(20,58,117);
+    doc.text('TERMO DE ACORDO DE COMPENSAÇÃO DE HORAS DE TRABALHO – 2027', M, y); y+=10;
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(40,40,40);
+    const paragrafos=[
+      'Os abaixo-assinados, empregados do Centro de Integração Empresa Escola do Rio de Janeiro (CIEE-RJ), declaram que leram e concordam com o Acordo de Compensação de Horas de Trabalho para o ano de 2027, nos termos do art. 59 da CLT e da cláusula vigésima quinta da Convenção Coletiva de Trabalho 2026/2027.',
+      'Período de compensação: 18/01/2027 a 03/09/2027. Prazo final para assinatura: 10/01/2027.',
+      'Escolha definitiva: o horário escolhido não poderá ser alterado durante o período de compensação e deverá ser cumprido rigorosamente. Qualquer horário trabalhado fora do acordo será considerado hora extra, se for a mais, ou atraso, se for a menos.',
+      'Declaro que li e concordo com os termos acima, que estou ciente do período de compensação, que o horário escolhido é definitivo e não poderá ser alterado, que combinei este horário com minha supervisão imediata, e autorizo a compensação de horas conforme o horário escolhido.'
+    ];
+    for(const t of paragrafos){
+      const linhas=doc.splitTextToSize(t, larg);
+      doc.text(linhas, M, y); y+=linhas.length*5+4;
+    }
+    y+=4; doc.setFont('helvetica','bold'); doc.text('Dados do empregado', M, y); y+=6;
+    doc.setFont('helvetica','normal');
+    [['Nome completo',dados.nome],['E-mail corporativo',dados.email],['Matrícula',dados.matricula],['CPF',dados.cpf],
+     ['Cargo',dados.cargo],['Posto de trabalho',dados.posto],['Supervisão',dados.supervisao],['Horário escolhido',dados.horario]]
+      .forEach(([a,b])=>{ doc.text(a+': '+b, M, y); y+=6; });
+    y+=6; doc.setFont('helvetica','bold'); doc.text('Assinatura', M, y); y+=3;
+    doc.addImage(assinaturaPng,'PNG',M,y,70,28); y+=32;
+    doc.setDrawColor(150); doc.line(M, y, M+90, y); y+=5;
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.text(dados.nome, M, y);
+
+    doc.addPage(); y=22;
+    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(20,58,117);
+    doc.text('Certificado de assinatura', M, y); y+=10;
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(40,40,40);
+    [['ID do documento', id],['Signatário', dados.nome],['E-mail', dados.email],['Matrícula', dados.matricula],
+     ['Data e hora da assinatura (Brasília)', dataHora],['Horário escolhido', dados.horario],['Hash SHA-256 do conteúdo', hash]]
+      .forEach(([a,b])=>{ const l=doc.splitTextToSize(a+': '+b, larg); doc.text(l, M, y); y+=l.length*5+3; });
+    y+=4; doc.setFontSize(9); doc.setTextColor(90,90,90);
+    doc.text(doc.splitTextToSize('Documento gerado eletronicamente. A data e a hora são as do dispositivo em que a assinatura foi feita. O hash SHA-256 permite conferir se o conteúdo deste termo foi alterado depois da assinatura.', larg), M, y);
+
+    termoPdf=doc.output('blob');
+    imprimeHtml=montaImpressao(dados, assinaturaPng, dataHora, id, hash);
+    termoTitulo=`Acordo de Compensação 2027 - ${dados.nome} - ${dados.horario}`;
+    termoNome=termoTitulo+'.pdf';
+    termoEmail=dados.email;
+    termoCorpo=`Ao Centro de Integração Empresa Escola do Estado do Rio de Janeiro (33.661.745/0001-50)\n\nPrezados,\n\nSegue em anexo o meu Termo de Acordo de Compensação de Horas 2027, assinado.\n\nNome: ${dados.nome}\nMatrícula: ${dados.matricula}\nHorário escolhido: ${dados.horario}\n\nEstou ciente do período de compensação (18/01/2027 a 03/09/2027) e de que o horário escolhido é definitivo.\n\nDeclaro que as informações acima são verdadeiras, que o termo em anexo foi assinado por mim, eletronicamente, e que estou ciente de todo o conteúdo desta mensagem e do termo.`;
+    return dados;
+  }
+
+  async function finaliza(){
+    if(!window.jspdf){ alert('Não foi possível carregar o gerador de PDF. Verifique a conexão e tente de novo.'); return; }
+    const dados=await geraTermo();
+    document.getElementById('titulo').textContent=termoTitulo;
+    document.getElementById('docFinal').innerHTML=imprimeHtml;
+    document.getElementById('resumoFinal').innerHTML=`<div><b>Matrícula:</b> ${dados.matricula}</div><div><b>Horário:</b> ${dados.horario}</div><div><b>Período:</b> 18/01/2027 a 03/09/2027</div>`;
+    document.getElementById('dicaEnvio').textContent='Se o Outlook não abrir, baixe o PDF e anexe-o manualmente à mensagem.';
+    ir(7);
+    for(let i=0;i<70;i++){
+      const c=document.createElement('div'); c.className='confete';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=['#1d4f9c','#f58220','#6f3c9b'][i%3];
+      c.style.animationDelay=(Math.random()*0.6)+'s';
+      document.body.appendChild(c); setTimeout(()=>c.remove(),3500);
+    }
+  }
+
+  // Downloads da plataforma (quando disponíveis para quem abre o link)
+  const dlPromessa = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(()=>null) : Promise.resolve(null);
+
+  async function baixaTermo(){
+    if(!termoPdf) return;
+    const dicas=document.getElementById('dicaEnvio');
+    const dl=await dlPromessa;
+    if(dl){
+      try{
+        await dl.save({filename: termoNome, data: termoPdf});
+        dicas.textContent='PDF salvo. Agora toque em "Abrir e-mail no navegador" e anexe o arquivo.';
+      }catch(e){
+        dicas.textContent = (e && e.code==='declined')
+          ? 'Você não aceitou salvar o arquivo. Toque em "Baixar o termo (PDF)" de novo.'
+          : 'Não foi possível salvar o arquivo neste navegador. Tente abrir a página em outro navegador.';
+      }
+      return;
+    }
+    const url=URL.createObjectURL(termoPdf);
+    const a=document.createElement('a'); a.href=url; a.download=termoNome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    dicas.textContent='Se o download não começar, abra esta página em um navegador de computador e tente de novo.';
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  function montaImpressao(d, png, dataHora, id, hash){
+    const campos=[['Nome completo',d.nome],['E-mail corporativo',d.email],['Matrícula',d.matricula],['CPF',d.cpf],
+      ['Cargo',d.cargo],['Posto de trabalho',d.posto],['Supervisão',d.supervisao],['Horário escolhido',d.horario]]
+      .map(([a,b])=>`<p>${esc(a)}: ${esc(b)}</p>`).join('');
+    const certificado=[['ID do documento',id],['Signatário',d.nome],['E-mail',d.email],['Matrícula',d.matricula],
+      ['Data e hora da assinatura (Brasília)',dataHora],['Horário escolhido',d.horario],['Hash SHA-256 do conteúdo',hash]]
+      .map(([a,b])=>`<p>${esc(a)}: ${esc(b)}</p>`).join('');
+    return `<div class="pag">
+      <h2>TERMO DE ACORDO DE COMPENSAÇÃO DE HORAS DE TRABALHO – 2027</h2>
+      <p>Os abaixo-assinados, empregados do Centro de Integração Empresa Escola do Rio de Janeiro (CIEE-RJ), declaram que leram e concordam com o Acordo de Compensação de Horas de Trabalho para o ano de 2027, nos termos do art. 59 da CLT e da cláusula vigésima quinta da Convenção Coletiva de Trabalho 2026/2027.</p>
+      <p>Período de compensação: 18/01/2027 a 03/09/2027. Prazo final para assinatura: 10/01/2027.</p>
+      <p>Escolha definitiva: o horário escolhido não poderá ser alterado durante o período de compensação e deverá ser cumprido rigorosamente. Qualquer horário trabalhado fora do acordo será considerado hora extra, se for a mais, ou atraso, se for a menos.</p>
+      <p>Declaro que li e concordo com os termos acima, que estou ciente do período de compensação, que o horário escolhido é definitivo e não poderá ser alterado, que combinei este horário com minha supervisão imediata, e autorizo a compensação de horas conforme o horário escolhido.</p>
+      <h3>Dados do empregado</h3>${campos}
+      <h3>Assinatura</h3>
+      <img src="${png}" style="width:70mm;height:28mm">
+      <p>${esc(d.nome)}</p>
+    </div>
+    <div class="pag">
+      <h2>Certificado de assinatura</h2>
+      ${certificado}
+      <p>Documento gerado eletronicamente. A data e a hora são as do dispositivo em que a assinatura foi feita. O hash SHA-256 permite conferir se o conteúdo deste termo foi alterado depois da assinatura.</p>
+    </div>`;
+  }
+
+  function imprimeTermo(){
+    if(!imprimeHtml) return;
+    document.getElementById('impressao').innerHTML=imprimeHtml;
+    window.print();
+  }
+
+  function abreEmail(){
+    const url='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(DESTINO_EMAIL)
+      +'&subject='+encodeURIComponent(termoTitulo)+'&body='+encodeURIComponent(termoCorpo);
+    window.open(url,'_blank');
+    document.getElementById('dicaEnvio').textContent='O Outlook foi aberto com a mensagem. Não esqueça de anexar o PDF baixado antes de enviar.';
+  }
+
+  // inicialização
+  document.getElementById('c1').addEventListener('click',()=>setTimeout(atualizaBotoes,10));
+  document.addEventListener('change',atualizaBotoes);
+  document.getElementById('supervisor').addEventListener('input',atualizaBotoes);
+  window.addEventListener('load',()=>{ ajustaCanvas(); atualizaProgresso(); });
+  window.addEventListener('resize',()=>{});
+</script>
+</body>
+</html>
